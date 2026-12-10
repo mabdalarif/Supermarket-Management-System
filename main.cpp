@@ -18,6 +18,9 @@ struct Product {
  double price;
  int quantity;
 };
+
+
+
 //---------- Show all products----------
 void showproducts(Product list[],int count){
 //setw(n) gives each column a fix width of n spaces
@@ -32,4 +35,25 @@ for(int i=0 ; i<count ; i++){
          <<setw(10)<<list[i].price
          <<list[i].quantity<<endl;
 }
+}
+
+// ---------- Safe input: keeps asking until a NUMBER is typed ----------
+int getNumber() {
+ int x;
+ while (!(cin >> x)) { // true when user typed letters
+ cin.clear(); // fix cin
+ cin.ignore(1000, '\n'); // delete the wrong input
+ cout << "Please enter a number: ";
+ }
+ return x;
+}
+// same thing, but for prices (decimal numbers)
+double getDecimal() {
+ double x;
+ while (!(cin >> x)) {
+ cin.clear();
+ cin.ignore(1000, '\n');
+ cout << "Please enter a number: ";
+ }
+ return x;
 }
