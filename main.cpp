@@ -18,3 +18,18 @@ struct Product {
  double price;
  int quantity;
 };
+//---------- Show all products----------
+void showproducts(Product list[],int count){
+//setw(n) gives each column a fix width of n spaces
+cout<<endl<<left;
+cout<< setw(6) << "ID" << setw(16) << "Name" << setw(16 )<< "Category"
+<< setw(10) << "Price" << "Qty" <<endl;
+cout<<"--------------------------------------------------\n";
+for(int i=0 ; i<count ; i++){
+    cout<<setw(6)<<list[i].id
+         <<setw(16)<<list[i].name
+         <<setw(16)<<list[i].category
+         <<setw(10)<<list[i].price
+         <<list[i].quantity<<endl;
+}
+}
