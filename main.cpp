@@ -57,3 +57,13 @@ double getDecimal() {
  }
  return x;
 }
+// ---------- Find a product by its ID ----------
+// returns the position in the array, or -1 if not found
+int findProduct(Product list[], int count, int id) {
+    for (int i = 0; i < count; i++) {
+        if (list[i].id == id) {
+            return i;
+        }
+    }
+    return -1;
+}
