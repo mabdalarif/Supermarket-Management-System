@@ -57,6 +57,8 @@ double getDecimal() {
  }
  return x;
 }
+
+
 // ---------- Find a product by its ID ----------
 // returns the position in the array, or -1 if not found
 int findProduct(Product list[], int count, int id) {
@@ -67,6 +69,27 @@ int findProduct(Product list[], int count, int id) {
     }
     return -1;
 }
+
+
+
+// ---------- Save all products to a file ----------
+void saveProducts(Product list[], int count) {
+ ofstream file("products.txt");
+ file << count << endl;
+ for (int i = 0; i < count; i++) {
+ file << list[i].id << endl;
+ file << list[i].name << endl;
+ file << list[i].category << endl;
+ file << list[i].price << endl;
+ file << list[i].quantity << endl;
+ }
+ file.close();
+}
+
+
+
+
+
 //---------- Add a new product ----------
 void addProduct(Product list[], int &count) {
      if (count == MAX) {
