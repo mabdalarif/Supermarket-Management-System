@@ -123,7 +123,9 @@ cout << "Enter ID: ";
 
 
 
-// ---------- Search by name ---------
+
+
+  // ---------- Search by name ---------
 void searchProduct(Product list[], int count) {
     string name;
      cout << "Enter product name: ";  
