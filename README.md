@@ -1,5 +1,5 @@
 # Supermarket-Management-System
-Description : A C++ Supermarket Managment System built for our CS-101 semester project ....
+Description : A C++ Supermarket Managment System built for our CS-101 semester project .
 <br/>
 Group Members : 3
 <br/>
