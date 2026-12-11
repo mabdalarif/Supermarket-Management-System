@@ -89,7 +89,6 @@ void saveProducts(Product list[], int count) {
 
 
 
-
 //---------- Add a new product ----------
 void addProduct(Product list[], int &count) {
      if (count == MAX) {
@@ -121,3 +120,22 @@ cout << "Enter ID: ";
  count++;
  cout << "Product added!\n";
   }
+
+
+
+// ---------- Search by name ---------
+void searchProduct(Product list[], int count) {
+    string name;
+     cout << "Enter product name: ";  
+     cin.ignore();  
+     getline(cin, name);
+
+    for (int i = 0; i < count; i++) {
+     if (list[i].name == name) {
+     cout << "Found: ID " << list[i].id << ", Price " << list[i].price
+    << ", Stock " << list[i].quantity << endl;
+     return;
+     }  
+     }   
+     cout << "Product not found!\n";
+     }
