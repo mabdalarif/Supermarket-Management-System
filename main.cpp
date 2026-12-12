@@ -67,3 +67,34 @@ int findProduct(Product list[], int count, int id) {
     }
     return -1;
 }
+//---------- Add a new product ----------
+void addProduct(Product list[], int &count) {
+     if (count == MAX) {
+        cout << "Store is full!\n";
+        return;
+ }
+
+ Product p;
+cout << "Enter ID: ";
+ p.id = getNumber();
+
+  if (findProduct(list, count, p.id) != -1) {
+      cout << "This ID already exists!\n";
+      return;
+ }
+
+          
+ cin.ignore();
+ cout << "Enter name: ";
+ getline(cin, p.name);
+ cout << "Enter category: ";
+ getline(cin, p.category);
+ cout << "Enter price: ";
+ p.price = getDecimal();
+ cout << "Enter quantity: ";
+ p.quantity = getNumber();
+
+  list[count] = p;
+ count++;
+ cout << "Product added!\n";
+  }
