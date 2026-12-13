@@ -123,8 +123,6 @@ cout << "Enter ID: ";
 
 
 
-
-
   // ---------- Search by name ---------
 void searchProduct(Product list[], int count) {
     string name;
@@ -202,3 +200,19 @@ cout << "1. Change price\n2. Add stock\nChoice: ";
      }
        cout << "Product updated!\n";
     }
+
+
+   // ---------- Low stock report ----------
+void lowStock(Product list[], int count) {
+ cout << "\nProducts with less than 10 in stock:\n";
+ bool found = false;
+ for (int i = 0; i < count; i++) {
+ if (list[i].quantity < 10) {
+ cout << list[i].name << " - only " << list[i].quantity << " left\n";
+ found = true;
+ }
+ }
+ if (found == false) {
+ cout << "All products are well stocked.\n";
+ }
+} 
