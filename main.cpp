@@ -141,3 +141,31 @@ void searchProduct(Product list[], int count) {
      }   
      cout << "Product not found!\n";
      }
+
+
+
+     // ---------- Load products from the file ----------
+void loadProducts(Product list[], int &count) {
+    ifstream file("products.txt");
+
+    if (!file) { // file not found -> first time running
+        list[0] = {1, "Milk", "Dairy", 280, 40};
+        list[1] = {2, "Bread", "Bakery", 150, 25};
+        list[2] = {3, "Eggs", "Dairy", 420, 30};
+        list[3] = {4, "Rice", "Grocery", 350, 50};
+        list[4] = {5, "Shampoo", "Personal Care", 650, 4};
+        count = 5;
+        return;
+ }
+
+ file >> count;
+ for (int i = 0; i < count; i++) {
+     file >> list[i].id;
+     file.ignore(); // skip the leftover newline
+     getline(file, list[i].name);
+     getline(file, list[i].category);
+     file >> list[i].price;
+    file >> list[i].quantity;
+ }
+ file.close();
+}
