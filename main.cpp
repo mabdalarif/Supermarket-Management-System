@@ -288,3 +288,18 @@ void makeBill(Product list[], int count) {
  file << "Bill with " << items << " items, Total = Rs " << total << endl;
  file.close();
 }
+
+// ---------- Sort by price (bubble sort) ----------
+void sortByPrice(Product list[], int count) {
+ for (int i = 0; i < count - 1; i++) {
+ for (int j = 0; j < count - 1 - i; j++) {
+ if (list[j].price > list[j + 1].price) {
+ Product temp = list[j];
+ list[j] = list[j + 1];
+ list[j + 1] = temp;
+ }
+ }
+ }
+ cout << "Sorted from cheapest to most expensive:";
+ showProducts(list, count);
+}
