@@ -216,3 +216,75 @@ void lowStock(Product list[], int count) {
  cout << "All products are well stocked.\n";
  }
 } 
+
+
+// ---------- Make a bill ----------
+void makeBill(Product list[], int count) {
+    int cartIndex[50]; // which product
+    int cartQty[50]; // how many
+    int items = 0;
+
+    while (items < 50) {
+       int id;
+       cout << "\nEnter product ID (0 to finish): ";
+       id = getNumber();
+       if (id == 0) {
+           break;
+    }
+    int index = findProduct(list, count, id);
+    if (index == -1) {
+       cout << "Product not found!\n";
+       continue;
+    }
+    int qty;
+    cout << "Quantity: ";
+    qty = getNumber();
+    if (qty <= 0 || qty > list[index].quantity) {
+       cout << "Not possible! Stock available: " << list[index].quantity << endl;
+       continue;
+    }
+    list[index].quantity = list[index].quantity - qty; // reduce stock
+    cartIndex[items] = index;
+    cartQty[items] = qty;
+    items++;
+    cout << "Added to bill.\n";
+    }
+    if (items == 0) {
+       cout << "No items. Bill cancelled.\n";
+       return;
+    }
+ // ----- print receipt -----
+    double subtotal = 0;
+    cout << "\n=========== RECEIPT ===========\n";
+    for (int i = 0; i < items; i++) {
+         int index = cartIndex[i];
+         double lineTotal = list[index].price * cartQty[i];
+         cout << list[index].name << " x" << cartQty[i] << " = Rs " << lineTotal << endl;
+         subtotal = subtotal + lineTotal;
+    }
+    double discount = 0;
+    if (subtotal >= 5000) {
+    discount = subtotal * 0.05; // 5% off on 5000 or more
+    }
+ double tax = (subtotal - discount) * 0.17; // 17% GST
+ double total = subtotal - discount + tax;
+ cout << "-------------------------------\n";
+ cout << "Subtotal : Rs " << subtotal << endl;
+ cout << "Discount : Rs " << discount << endl;
+ cout << "GST 17% : Rs " << tax << endl;
+ cout << "TOTAL : Rs " << total << endl;
+ cout << "===============================\n";
+ double paid;
+ cout << "Amount paid: Rs ";
+ paid = getDecimal();
+ while (paid < total) {
+       cout << "Not enough money! Enter again: Rs ";
+       paid = getDecimal();
+ }
+ cout << "Change: Rs " << paid - total << endl;
+ cout << "Thank you for shopping!\n";
+ // save this sale in the sales file (ios::app = add to the end)
+ ofstream file("sales.txt", ios::app);
+ file << "Bill with " << items << " items, Total = Rs " << total << endl;
+ file.close();
+}
