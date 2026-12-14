@@ -169,3 +169,36 @@ void loadProducts(Product list[], int &count) {
  }
  file.close();
 }
+
+// ---------- Update price or stock (uses a POINTER) ----------
+void updateProduct(Product list[], int count) {
+     int id;
+     cout << "Enter product ID: ";
+    id = getNumber();
+
+     int index = findProduct(list, count, id);
+      if (index == -1) {
+         cout << "Product not found!\n";
+          return;
+      }
+
+ Product *p = &list[index];   // p points to that product
+
+ int choice;
+cout << "1. Change price\n2. Add stock\nChoice: ";
+ choice = getNumber();
+
+  if (choice == 1) {
+ cout << "New price: ";
+   p->price = getDecimal();
+    } else if (choice == 2) {
+      int extra;
+     cout << "How many to add: ";
+    extra = getNumber();
+    p->quantity = p->quantity + extra;
+     } else {
+         cout << "Invalid choice!\n";
+           return;
+     }
+       cout << "Product updated!\n";
+    }
