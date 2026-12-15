@@ -323,3 +323,18 @@ void sortByPrice(Product list[], int count) {
  cout << "Sorted from cheapest to most expensive:";
  showProducts(list, count);
 }
+
+// ---------- Show all past sales ----------
+void showSales() {
+ ifstream file("sales.txt");
+ if (!file) {
+ cout << "No sales yet.\n";
+ return;
+ }
+ string line;
+ cout << "\n--- Sales History ---\n";
+ while (getline(file, line)) {
+ cout << line << endl;
+ }
+ file.close();
+}
