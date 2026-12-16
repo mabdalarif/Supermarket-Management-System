@@ -373,3 +373,23 @@ void adminMenu(Product list[], int &count) {
         saveProducts(list, count); // save after every action
     }    while (choice != 0);
 }
+
+// ---------- Cashier menu ----------
+void cashierMenu(Product list[], int &count) {
+ int choice;
+ do {
+ cout << "\n----- CASHIER MENU -----\n";
+ cout << "1. Show products\n";
+ cout << "2. Make a bill\n";
+ cout << "0. Back\n";
+ cout << "Choice: ";
+ choice = getNumber();
+ switch (choice) {
+ case 1: showProducts(list, count); break;
+ case 2: makeBill(list, count); break;
+ case 0: break;
+ default: cout << "Invalid choice!\n";
+ }
+ saveProducts(list, count);
+ } while (choice != 0);
+}
