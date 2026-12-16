@@ -22,7 +22,7 @@ struct Product {
 
 
 //---------- Show all products----------
-void showproducts(Product list[],int count){
+void showProducts(Product list[],int count){
 //setw(n) gives each column a fix width of n spaces
 cout<<endl<<left;
 cout<< setw(6) << "ID" << setw(16) << "Name" << setw(16 )<< "Category"
