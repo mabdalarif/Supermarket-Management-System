@@ -289,6 +289,26 @@ void makeBill(Product list[], int count) {
  file.close();
 }
 
+// ---------- Delete a product ----------
+void deleteProduct(Product list[], int &count) {
+ int id;
+  cout << "Enter product ID to delete: ";
+   id = getNumber();
+
+ int index = findProduct(list, count, id);
+    if (index == -1) {
+        cout << "Product not found!\n";
+     return;
+    }
+
+// move every product after it one step back
+ for (int i = index; i < count - 1; i++) {
+    list[i] = list[i + 1];
+ }
+   count--;
+   cout << "Product deleted!\n";
+}
+
 // ---------- Sort by price (bubble sort) ----------
 void sortByPrice(Product list[], int count) {
  for (int i = 0; i < count - 1; i++) {
