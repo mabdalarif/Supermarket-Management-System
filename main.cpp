@@ -338,3 +338,38 @@ void showSales() {
  }
  file.close();
 }
+
+
+
+// ---------- Admin menu ----------
+void adminMenu(Product list[], int &count) {
+    int choice;
+    do {
+        cout << "\n----- ADMIN MENU -----\n";
+        cout << "1. Show products\n";
+        cout << "2. Add product\n";
+        cout << "3. Update product\n";
+        cout << "4. Delete product\n";
+        cout << "5. Search product\n";
+        cout << "6. Low stock report\n";
+        cout << "7. Sort by price\n";
+        cout << "8. Sales history\n";
+        cout << "0. Logout\n";
+        cout << "Choice: ";
+        choice = getNumber();
+
+        switch (choice) {
+            case 1: showProducts(list, count); break;
+            case 2: addProduct(list, count); break;
+            case 3: updateProduct(list, count); break;
+            case 4: deleteProduct(list, count); break;
+            case 5: searchProduct(list, count); break;
+            case 6: lowStock(list, count); break;
+            case 7: sortByPrice(list, count); break;
+            case 8: showSales(); break;
+            case 0: break;
+            default: cout << "Invalid choice!\n";
+        }
+        saveProducts(list, count); // save after every action
+    }    while (choice != 0);
+}
