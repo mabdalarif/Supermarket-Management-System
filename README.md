@@ -44,3 +44,30 @@ Muhammad Ali ------> 2026417
 - `sales.txt` stores the history of all bills
 
 > On the first run, the program starts with 5 sample products (Milk, Bread, Eggs, Rice, Shampoo).
+
+
+
+## Test Checklist
+
+### Admin
+- [ ] Wrong password is rejected
+- [ ] Show products displays the full table
+- [ ] Add product works, and a duplicate ID is rejected
+- [ ] Update product changes the price
+- [ ] Update product adds stock
+- [ ] Delete product removes the item
+- [ ] Search finds a product by name
+- [ ] Low stock report shows items with less than 10 left
+- [ ] Sort by price goes from cheapest to most expensive
+- [ ] Sales history shows past bills
+
+### Cashier
+- [ ] Bill shows the correct subtotal, GST and total
+- [ ] 5% discount is applied on Rs 5000 or more
+- [ ] Quantity greater than stock is rejected
+- [ ] Paying less than the total asks again
+- [ ] Stock goes down after a sale
+
+### General
+- [ ] Typing letters instead of a number asks again
+- [ ] Products are still saved after closing and reopening
