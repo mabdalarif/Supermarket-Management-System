@@ -393,3 +393,42 @@ void cashierMenu(Product list[], int &count) {
  saveProducts(list, count);
  } while (choice != 0);
 }
+
+
+
+
+// =============================================
+int main() {
+    Product products[MAX];
+    int count = 0;
+    loadProducts(products, count);
+    int choice;
+    do {
+       cout << "\n==============================\n";
+       cout << " SUPERMARKET MANAGEMENT SYSTEM\n";
+       cout << "==============================\n";
+       cout << "1. Admin\n";
+       cout << "2. Cashier\n";
+       cout << "0. Exit\n";
+       cout << "Choice: ";
+       choice = getNumber();
+
+       if (choice == 1) {
+           string password;
+           cout << "Enter password: ";
+           cin >> password;
+           if (password == "admin123") {
+               adminMenu(products, count);
+            } else {
+                cout << "Wrong password!\n";
+            }
+        } else if (choice == 2) {
+            cashierMenu(products, count);
+        } else if (choice != 0) {
+            cout << "Invalid choice!\n";
+        }
+    } while (choice != 0);
+
+    cout << "Goodbye!\n";
+    return 0;
+}
